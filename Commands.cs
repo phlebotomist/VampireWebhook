@@ -17,4 +17,17 @@ public class Commands
         _ = DiscordWebhook.SendDiscordMessageAsync("The bats whisper in the night, and the wolves howl at the moon. The shadows dance, and the darkness calls. The night is alive with secrets, and the stars are our only witnesses. We are the children of the night, and we embrace the darkness.");
         ctx.Reply("Test message sent to Discord webhook. Check the channel for a message about bat whispering in the night to confirm setup.");
     }
+
+      [Command("test1", shortHand: "tst1", description: "Sends a custom message to the Discord webhook.", adminOnly: true)]
+    public void SendCustomMessageTest1(ChatCommandContext ctx, string message)
+    {
+        if (string.IsNullOrWhiteSpace(message))
+        {
+            ctx.Reply("Please provide a message to send. Usage: .test1 <your message>");
+            return;
+        }
+
+        _ = DiscordWebhook.SendDiscordMessageAsync(message);
+        ctx.Reply($"Custom message sent to Discord webhook: \"{message}\"");
+    }
 }
